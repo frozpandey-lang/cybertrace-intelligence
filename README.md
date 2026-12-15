@@ -7,6 +7,7 @@
 ![React](https://img.shields.io/badge/UI-React%2018%20%2B%20TypeScript-61dafb?logo=react)
 ![PostgreSQL](https://img.shields.io/badge/DB-PostgreSQL%2016%20%7C%20SQLite-336791?logo=postgresql)
 ![Platforms](https://img.shields.io/badge/runs%20on-Linux%20%7C%20Windows%20(Docker%2FWSL2)-success)
+![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 ![No paid APIs](https://img.shields.io/badge/paid%20APIs-none-brightgreen)
 
 CyberTrace watches the connections on your machine, matches every remote IP against free public threat feeds (abuse.ch, Spamhaus, Emerging Threats, CINS, blocklist.de, FireHOL), geolocates it to a country and ASN, detects suspicious *behaviour* such as port scans, brute force and command-and-control beaconing, and explains every finding in plain language. It also shows a live worldwide view of BGP routing changes and attack reports.
@@ -194,5 +195,9 @@ npm ci --prefix frontend-react && npm run build --prefix frontend-react      # T
 Use CyberTrace only on networks and systems you own or are authorized to monitor. A public feed match or a GeoIP country is **evidence, not proof**: feeds report past or alleged activity, and a country is where an IP block is registered, not who is behind it. Nmap scans of public IPs require explicit confirmation that you are authorized.
 
 Data sources keep their own licences and attribution: [DB-IP Lite](https://db-ip.com/db/lite.php) (CC BY 4.0), [abuse.ch](https://abuse.ch), [Spamhaus DROP](https://www.spamhaus.org/drop/), [Proofpoint ET](https://rules.emergingthreats.net), [CINS Army](https://cinsscore.com), [blocklist.de](https://www.blocklist.de), [FireHOL](https://iplists.firehol.org), [RIPE RIS](https://ris-live.ripe.net), [SANS ISC DShield](https://isc.sans.edu).
+
+## License
+
+[MIT](LICENSE) © 2026 frozpandey-lang. Third-party data sources above keep their own licences.
 
 **Keywords:** threat intelligence platform, network monitoring tool, SOC dashboard, open-source SIEM alternative, network forensics, PCAP analyzer, IP geolocation, IP reputation lookup, ASN lookup, C2 beacon detection, port scan detection, brute force detection, BGP monitoring, cybersecurity tool for Linux and Windows, Rust security tool.
