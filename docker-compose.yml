@@ -5,13 +5,13 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: cybertrace
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cybertrace_pg_secure_2026}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
       POSTGRES_DB: cybertrace
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./migrations/postgres/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U cybertrace -d cybertrace"]
       interval: 10s
@@ -23,7 +23,7 @@ services:
     container_name: cybertrace-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redisdata:/data
 
@@ -38,7 +38,7 @@ services:
     volumes:
       - reports_data:/app/reports_out
     ports:
-      - "8090:8090"
+      - "127.0.0.1:8090:8090"
 
   core-rust:
     build:
@@ -58,15 +58,16 @@ services:
       - NET_ADMIN
     environment:
       CYBERTRACE_BIND_ADDR: 0.0.0.0:8080
-      DATABASE_URL: postgres://cybertrace:${POSTGRES_PASSWORD:-cybertrace_pg_secure_2026}@postgres:5432/cybertrace
+      DATABASE_URL: postgres://cybertrace:${POSTGRES_PASSWORD}@postgres:5432/cybertrace
       REDIS_URL: redis://redis:6379/0
       PYTHON_ANALYTICS_URL: http://analytics-python:8090
       CYBERTRACE_DATA_DIR: /var/lib/cybertrace/data
       CYBERTRACE_BACKUP_DIR: /var/lib/cybertrace/backups
       CYBERTRACE_REPORTS_DIR: /app/reports_out
       CYBERTRACE_AUTO_SYNC: "true"
-      CYBERTRACE_JWT_SECRET: ${CYBERTRACE_JWT_SECRET:-change_me_production_jwt_secret_2026}
-      CYBERTRACE_VAULT_KEY: ${CYBERTRACE_VAULT_KEY:-change_me_production_aes256_vault_2026}
+      # Empty = a random 256-bit secret is generated once and kept in the core_data volume.
+      CYBERTRACE_JWT_SECRET: ${CYBERTRACE_JWT_SECRET:-}
+      CYBERTRACE_VAULT_KEY: ${CYBERTRACE_VAULT_KEY:-}
     volumes:
       - core_data:/var/lib/cybertrace
       - reports_data:/app/reports_out

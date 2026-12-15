@@ -70,9 +70,12 @@ sudo setcap cap_net_raw,cap_net_admin=eip backend-rust/target/release/cybertrace
 ### D. Run Full Containerized Stack (PostgreSQL 16 + Redis 7 + Python + Rust + React)
 
 ```bash
+cp .env.example .env   # set POSTGRES_PASSWORD (required); JWT/vault secrets auto-generate when empty
 docker compose up --build -d
 docker compose logs -f core-rust
 ```
+
+Windows (Docker Desktop): `powershell -ExecutionPolicy Bypass -File .\scripts\start-platform.ps1` (creates `.env`, starts the stack, opens the UI). WSL2 runs `scripts/start-platform.sh` natively.
 
 ---
 
