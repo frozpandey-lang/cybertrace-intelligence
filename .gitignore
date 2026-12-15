@@ -1,0 +1,26 @@
+# Local workspace toolchains & runtime state
+.toolchains/
+data/
+backups/
+reports_out/
+*.db
+*.db-shm
+*.db-wal
+*.mmdb
+
+# Rust
+backend-rust/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Node / React
+frontend-react/node_modules/
+frontend-react/dist/
+
+# Secrets & env
+.env
+.env.local
